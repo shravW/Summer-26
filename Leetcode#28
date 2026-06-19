@@ -1,0 +1,23 @@
+# Code
+# Needle in Haystack
+```python []
+class Solution(object):
+    def strStr(self, haystack, needle):
+        """
+        :type haystack: str
+        :type needle: str
+        :rtype: int
+        """
+#Approach_1
+   dig = len(needle)
+        for i in range(len(haystack)):
+            if haystack[i:(i+dig)] == needle:
+                return i
+        else:
+            return -1
+#Approach_2
+        return haystack.find(needle)
+        
+```
+""" The reason for two approaches given is the first approach is my thinking aligned towards solving the problem in the known way, 
+whereas the second approach focuses more towards optimization"""
