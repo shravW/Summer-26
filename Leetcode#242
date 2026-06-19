@@ -1,0 +1,53 @@
+# Intuition
+The objective is to find if both of the strings contains the same letters, so the result was either to be True or False.
+
+# Approach
+My initial approach towards the problem was to check if both had same length strings, then traversal of first string occurs where we check if the letter is in the other string, if yes we remove that exact letter from the second string, or else we return False. If the traversal has been successfully completed then we learn that it is indeed an anagram.
+
+My second approach used dictionary/hash, where traversal of a first string is done to document the frequencies of each letter in the string, then we traverse the second string, this time checking if the key exists, if exists we reduce the frequency value by one, or else we exit returning False. If the traversal is successful and the sum of the values in dictionary is equal to zero, it is indeed an anagram, else not an anagram.
+
+# Complexity
+- Time complexity:
+Approach 1 : O(n^2)
+Approach 2 : O(n)
+
+- Space complexity:
+Approach 1 & 2 : O(n)
+
+# Code
+```python []
+class Solution(object):
+    def isAnagram(self, s, t):
+        """
+        :type s: str
+        :type t: str
+        :rtype: bool
+        """
+        if len(s) != len(t):
+            return False
+        '''
+        for i in s:
+            if i in t:
+                val = t.find(i)
+                t = t[:val] + t[val+1:]
+            else:
+                return False
+        return True'''
+        d={}
+        for i in s:
+            if i not in d:
+                d[i] = 1
+            else:
+                d[i] += 1
+        for i in t:
+            if i in d:
+                d[i] -= 1
+                if d[i] < 0:
+                    return False
+            else:
+                return False
+        if sum(d.values())>0:
+            return False
+        return True
+
+```
